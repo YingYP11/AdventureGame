@@ -9,7 +9,9 @@ public class Room
 
     public string Name { get; }
     public string Description { get; set; }
+private readonly List<Item> _items = new List<Item>();
 
+public IReadOnlyList<Item> Items => _items.AsReadOnly();
     public Room? North { get; private set; }
     public Room? South { get; private set; }
     public Room? East { get; private set; }
