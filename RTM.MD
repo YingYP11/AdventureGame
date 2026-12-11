@@ -61,3 +61,22 @@
 - Build: Successful.
 - Automated tests: 35 passed, 0 failed.
 - Manual scenarios: Passed.
+
+## Lesson 04 - Command Refactoring
+
+| Requirement | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| AGB-FR-001–004 | GO and LOOK command classes | Movement regression tests | PARTIAL |
+| AGB-FR-005–006 | Centralized Grue hazard | GrueCommandTests | PARTIAL |
+| AGB-FR-008–011 | TAKE and DROP command classes | CommandDispatchTests | VERIFIED |
+| AGB-RULE-001–003 | Item transfers and persistence | Regression tests | PARTIAL |
+| AGB-FR-024 | Grue termination in Program.Main | GrueCommandTests | PARTIAL |
+| AGB-FR-025 | QUIT in Program.Main | Manual testing | VERIFIED |
+| AGB-NFR-001–003 | Command lookup and argument validation | Regression tests | PARTIAL |
+| AGB-NFR-006 | DescribeInterruptedAttempt | Narrative tests | VERIFIED |
+| AGB-NFR-005 | C# and xUnit solution | Build and test | VERIFIED |
+
+### Evidence
+- Build: Successful.
+- Automated tests: 39 passed, 0 failed.
+- Manual scenarios: Passed.
