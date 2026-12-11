@@ -14,7 +14,7 @@ public class Program
     {
         Room entrance = new Room("Entrance", "A dry stone chamber with daylight spilling through the doorway.");
         Room gallery = new Room("Gallery", "A long gallery lined with faded banners.");
-        Room archive = new Room("Archive", "An archive whose shelves hold dust-covered chronicles.");
+        Room archive = new Room("Archive", "An archive whose shelves hold dust-covered chronicles.", false);
 
         entrance.Connect(EAST, gallery);
         gallery.Connect(NORTH, archive);
@@ -145,6 +145,11 @@ if (command == INVENTORY)
 
     public static void ShowRoom(Room room)
 {
+    if (!room.IsLit)
+{
+    Console.WriteLine("It is dark. You cannot see the room or its contents.");
+    return;
+}
     Console.WriteLine($"{room.Name}: {room.Description}");
     Console.WriteLine($"  {NORTH}: {room.North?.Name ?? "(none)"}");
     Console.WriteLine($"  {SOUTH}: {room.South?.Name ?? "(none)"}");
