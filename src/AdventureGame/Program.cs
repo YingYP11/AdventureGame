@@ -7,7 +7,9 @@ public class Program
     public const string QUIT = "QUIT";
     public const string LOOK = "LOOK";
     public const string GO = "GO";
-
+    public const string TAKE = "TAKE";
+    public const string DROP = "DROP";
+    public const string INVENTORY = "INVENTORY";
     public static void Main()
     {
         Room entrance = new Room("Entrance", "A dry stone chamber with daylight spilling through the doorway.");
@@ -26,8 +28,8 @@ archive.PlaceItem(brassToken);
 
         Player player = new Player(entrance);
 
-        Console.WriteLine("Adventure Game — Movement Lab");
-        Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {QUIT}.");
+       Console.WriteLine("Adventure Game — Inventory Lab");
+Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {INVENTORY}, {QUIT}.");
 
         ShowRoom(player.CurrentRoom);
 
@@ -39,7 +41,7 @@ archive.PlaceItem(brassToken);
 
             if (normalized.Length == 0)
             {
-                Console.WriteLine($"Enter {GO} <direction>, {LOOK}, or {QUIT}.");
+                Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {INVENTORY}, or {QUIT}.");
                 continue;
             }
 
@@ -93,8 +95,46 @@ archive.PlaceItem(brassToken);
 
                 continue;
             }
+if (command == TAKE)
+{
+    if (words.Length < 2)
+    {
+        Console.WriteLine($"Use {TAKE} followed by an item name.");
+        continue;
+    }
 
-            Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, or {QUIT}.");
+    string itemName = string.Join(" ", words, 1, words.Length - 1);
+    player.TryTake(itemName, out string message);
+    Console.WriteLine(message);
+    continue;
+}
+
+if (command == DROP)
+{
+    if (words.Length < 2)
+    {
+        Console.WriteLine($"Use {DROP} followed by an item name.");
+        continue;
+    }
+
+    string itemName = string.Join(" ", words, 1, words.Length - 1);
+    player.TryDrop(itemName, out string message);
+    Console.WriteLine(message);
+    continue;
+}
+
+if (command == INVENTORY)
+{
+    if (words.Length != 1)
+    {
+        Console.WriteLine($"{INVENTORY} takes no arguments.");
+        continue;
+    }
+
+    ShowInventory(player);
+    continue;
+}
+            Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {INVENTORY}, or {QUIT}.");
         }
     }
 
@@ -120,5 +160,19 @@ archive.PlaceItem(brassToken);
     string itemList = string.Join(", ", room.Items.Select(item => item.Name));
     Console.WriteLine($"  Items: {itemList}");
 }
- 
+ public static void ShowInventory(Player player)
+{
+    if (player.Inventory.Count == 0)
+    {
+        Console.WriteLine("Inventory: (empty)");
+        return;
+    }
+
+    Console.WriteLine("Inventory:");
+
+    foreach (Item item in player.Inventory)
+    {
+        Console.WriteLine($"  - {item.Name}: {item.Description}");
+    }
+}
 }
