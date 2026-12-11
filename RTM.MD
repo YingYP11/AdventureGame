@@ -80,3 +80,23 @@
 - Build: Successful.
 - Automated tests: 39 passed, 0 failed.
 - Manual scenarios: Passed.
+
+## Lesson 05 - Lamp
+
+| Requirement | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| AGB-FR-002, AGB-FR-005 | HasLight and ShowRoom(Player) | LampTests and manual testing | VERIFIED |
+| AGB-FR-006 | Grue hazard and Lamp reactivation | GrueCommandTests | VERIFIED |
+| AGB-FR-007 | Lamp.Toggle and UseCommand | LampTests | VERIFIED |
+| AGB-FR-008–011 | Inventory and Lamp transfers | Reference identity tests | VERIFIED |
+| AGB-RULE-001–003 | Item identity and state persistence | LampTests | PARTIAL |
+| AGB-FR-012–013 | USE command and item behavior | USE tests | PARTIAL |
+| AGB-RULE-004–005 | Item-specific use | Manual and automated testing | PARTIAL |
+| AGB-NFR-002–003 | Command feedback and validation | Regression tests | PARTIAL |
+| AGB-NFR-006 | Interrupted USE narration | GrueCommandTests | PARTIAL |
+| AGB-NFR-005 | Application and test solution | Build and test | PARTIAL |
+
+### Evidence
+- Build: Successful.
+- Automated tests: 48 passed, 0 failed.
+- Manual scenarios: Passed.
