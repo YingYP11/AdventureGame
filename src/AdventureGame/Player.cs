@@ -5,6 +5,9 @@ namespace AdventureGame;
 public class Player
 {
     public Room CurrentRoom { get; private set; }
+    private readonly List<Item> _inventory = new List<Item>();
+
+public IReadOnlyList<Item> Inventory => _inventory.AsReadOnly();
 
     public Player(Room startingRoom)
     {

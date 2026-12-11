@@ -16,6 +16,13 @@ public class Program
 
         entrance.Connect(EAST, gallery);
         gallery.Connect(NORTH, archive);
+        Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
+Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
+Item brassToken = new Item("Brass Token", "A square brass token etched with a small tower.");
+
+gallery.PlaceItem(oldCoin);
+gallery.PlaceItem(copperRing);
+archive.PlaceItem(brassToken);
 
         Player player = new Player(entrance);
 
@@ -97,11 +104,21 @@ public class Program
     }
 
     public static void ShowRoom(Room room)
+{
+    Console.WriteLine($"{room.Name}: {room.Description}");
+    Console.WriteLine($"  {NORTH}: {room.North?.Name ?? "(none)"}");
+    Console.WriteLine($"  {SOUTH}: {room.South?.Name ?? "(none)"}");
+    Console.WriteLine($"   {EAST}: {room.East?.Name ?? "(none)"}");
+    Console.WriteLine($"   {WEST}: {room.West?.Name ?? "(none)"}");
+
+    if (room.Items.Count == 0)
     {
-        Console.WriteLine($"{room.Name}: {room.Description}");
-        Console.WriteLine($"  {NORTH}: {room.North?.Name ?? "(none)"}");
-        Console.WriteLine($"  {SOUTH}: {room.South?.Name ?? "(none)"}");
-        Console.WriteLine($"   {EAST}: {room.East?.Name ?? "(none)"}");
-        Console.WriteLine($"   {WEST}: {room.West?.Name ?? "(none)"}");
+        Console.WriteLine("  Items: (none)");
+        return;
     }
+
+    string itemList = string.Join(", ", room.Items.Select(item => item.Name));
+    Console.WriteLine($"  Items: {itemList}");
+}
+ 
 }
