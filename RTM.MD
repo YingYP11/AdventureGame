@@ -45,3 +45,19 @@
 - Passed: 32
 - Failed: 0
 - Manual gameplay: Successful
+
+## Lesson 03 - Darkness and Grue
+
+| Requirement | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| AGB-FR-005 | Room.IsLit and ShowRoom | DarknessStateTests | PARTIAL |
+| AGB-FR-006 | ReturnDirection and Grue hazard | GrueCommandTests and manual testing | PARTIAL |
+| AGB-FR-003–004 | Movement and return tracking | DarknessStateTests | PARTIAL |
+| AGB-FR-024 | Grue defeat and game termination | GrueCommandTests | PARTIAL |
+| AGB-FR-002 | Room visibility | Manual testing | PARTIAL |
+| AGB-NFR-006 | DescribeGrueEncounter | Manual testing | VERIFIED |
+
+### Evidence
+- Build: Successful.
+- Automated tests: 35 passed, 0 failed.
+- Manual scenarios: Passed.
