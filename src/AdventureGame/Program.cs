@@ -154,4 +154,11 @@ public class Program
             Console.WriteLine($"  - {item.Name}: {item.Description}");
         }
     }
+    public static bool HasLight(Player player)
+{
+    Room room = player.CurrentRoom;
+    return room.IsLit ||
+        player.Inventory.OfType<Lamp>().Any(lamp => lamp.IsOn) ||
+        room.Items.OfType<Lamp>().Any(lamp => lamp.IsOn);
+}
 }
