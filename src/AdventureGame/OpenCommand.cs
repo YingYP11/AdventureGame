@@ -19,19 +19,18 @@ public class OpenCommand : ICommand
     }
 
     public void Execute(Player player, string target)
+{
+    IOpenable? openable = player.CurrentRoom.FindOpenable(target);
+
+    if (openable is null)
     {
-        Door? door = player.CurrentRoom.FindDoor(target);
-
-        if (door is null)
-        {
-            Console.WriteLine($"There is no {target} to open in {player.CurrentRoom.Name}.");
-            return;
-        }
-
-        door.TryOpen(player, out string message);
-        Console.WriteLine(message);
+        Console.WriteLine($"There is no {target} to open in {player.CurrentRoom.Name}.");
+        return;
     }
 
+    openable.TryOpen(player, out string message);
+    Console.WriteLine(message);
+}
     public string DescribeInterruptedAttempt()
     {
         return "You reach for something in the darkness. Something reaches you first.";
