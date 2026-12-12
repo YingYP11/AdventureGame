@@ -18,38 +18,56 @@ public IReadOnlyList<Item> Inventory => _inventory.AsReadOnly();
     }
 
     public bool TryMove(string direction, out string message)
-    {
-        if (direction != NORTH && direction != SOUTH && direction != EAST && direction != WEST)
-        {
-            message = $"Unknown direction {direction}. Choose {NORTH}, {SOUTH}, {EAST}, or {WEST}.";
-            return false;
-        }
-
-        Room? destination = CurrentRoom.GetNeighbor(direction);
-
-        if (destination is null)
-        {
-            message = $"There is no exit {direction} from {CurrentRoom.Name}.";
-            return false;
-        }
-        Door? door = CurrentRoom.GetDoor(direction);
-
-if (door is not null && !door.IsOpen)
 {
-    message = $"The {door.Name} is closed. You cannot pass.";
-    return false;
+    return TryMove(direction, out message, out _);
 }
-ReturnDirection = direction switch
+
+public bool TryMove(string direction, out string message, out bool fatalEncounter)
 {
-    NORTH => SOUTH,
-    SOUTH => NORTH,
-    EAST => WEST,
-    WEST => EAST,
-    _ => throw new InvalidOperationException("Unsupported movement direction.")
-};
-        CurrentRoom = destination;
-        message = $"You move {direction} to {CurrentRoom.Name}.";
-        return true;}
+    fatalEncounter = false;
+
+    if (direction != NORTH && direction != SOUTH && direction != EAST && direction != WEST)
+    {
+        message = $"Unknown direction {direction}. Choose {NORTH}, {SOUTH}, {EAST}, or {WEST}.";
+        return false;
+    }
+
+    Room? destination = CurrentRoom.GetNeighbor(direction);
+
+    if (destination is null)
+    {
+        message = $"There is no exit {direction} from {CurrentRoom.Name}.";
+        return false;
+    }
+
+    Door? door = CurrentRoom.GetDoor(direction);
+
+    if (door is not null && !door.IsOpen)
+    {
+        message = $"The {door.Name} is closed. You cannot pass.";
+        return false;
+    }
+
+    Goblin? guard = CurrentRoom.FindGuard(direction);
+
+    if (guard is not null && guard.TryBlockPassage(this, direction, out message, out fatalEncounter))
+    {
+        return false;
+    }
+
+    ReturnDirection = direction switch
+    {
+        NORTH => SOUTH,
+        SOUTH => NORTH,
+        EAST => WEST,
+        WEST => EAST,
+        _ => throw new InvalidOperationException("Unsupported movement direction.")
+    };
+
+    CurrentRoom = destination;
+    message = $"You move {direction} to {CurrentRoom.Name}.";
+    return true;
+}
 
         public bool TryTake(string itemName, out string message)
 {
