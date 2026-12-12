@@ -44,6 +44,11 @@ Lever lever = new Lever("Lever", storage, workshop, NORTH);
 storage.PlaceLever(lever);
 Goblin goblin = new Goblin("Goblin", EAST);
 workshop.PlaceGoblin(goblin);
+Weapon weapon = new Weapon("Weapon", "A balanced sword suited to fighting a Goblin.");
+Potion potion = new Potion("Potion", "A small vial of restorative medicine.");
+
+storage.PlaceItem(weapon);
+workshop.PlaceItem(potion);
 
         Player player = new Player(entrance);
         
@@ -61,7 +66,7 @@ workshop.PlaceGoblin(goblin);
             
         };
 
-       Console.WriteLine("Adventure Game — The Goblin Encounter");
+       Console.WriteLine("Adventure Game — Specialized Item Use");
         Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INTERACT} <object name>, {INVENTORY}, {QUIT}.");
         ShowRoom(player);
 
