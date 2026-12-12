@@ -178,3 +178,27 @@
 - Build: Successful.
 - Automated tests: 87 passed, 0 failed.
 - Manual scenarios: Passed.
+
+## Lesson 10 - Treasure Chests and Victory
+
+| Requirement | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| AGB-FR-021 | TreasureChest and PlaceChest | Chest state tests | VERIFIED |
+| AGB-FR-022 | Treasure release and TAKE | Treasure transfer tests | VERIFIED |
+| AGB-FR-023 | Player.Carries and victory condition | Victory tests | VERIFIED |
+| AGB-FR-014–016 | IOpenable, Door and TreasureChest | Opening and key tests | VERIFIED |
+| AGB-FR-009–011 | Item transfer and inventory | Inventory tests | VERIFIED |
+| AGB-RULE-001–003 | Object identity and persistent state | Treasure identity tests | VERIFIED |
+| AGB-RULE-004–005 | Shared object capabilities | Interface tests | VERIFIED |
+| AGB-FR-005–006 | Darkness and Grue | GrueCommandTests | VERIFIED |
+| AGB-FR-020 | Goblin and Weapon | Combat regression tests | VERIFIED |
+| AGB-FR-024 | Player defeat and game termination | Fatal encounter tests | VERIFIED |
+| AGB-FR-025 | QUIT command | Console tests | VERIFIED |
+| AGB-NFR-002–003 | Command feedback and validation | Automated tests | VERIFIED |
+| AGB-NFR-004 | Complete gameplay scenarios | Manual verification | PARTIAL |
+| AGB-NFR-005 | Repository and build instructions | Build and test | PARTIAL |
+
+### Evidence
+- Build: Successful.
+- Automated tests: 98 passed, 0 failed.
+- Manual scenarios: Passed.

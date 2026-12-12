@@ -19,18 +19,18 @@ public class InteractCommand : ICommand
     }
 
     public void Execute(Player player, string target)
+{
+    IInteractable? interactable = player.CurrentRoom.FindInteractable(target);
+
+    if (interactable is null)
     {
-        Lever? lever = player.CurrentRoom.FindLever(target);
-
-        if (lever is null)
-        {
-            Console.WriteLine($"You cannot interact with {target} here.");
-            return;
-        }
-
-        lever.TryActivate(out string message);
-        Console.WriteLine(message);
+        Console.WriteLine($"You cannot interact with {target} here.");
+        return;
     }
+
+    interactable.TryInteract(out string message);
+    Console.WriteLine(message);
+}
 
     public string DescribeInterruptedAttempt()
     {
