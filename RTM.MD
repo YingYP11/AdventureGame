@@ -202,3 +202,15 @@
 - Build: Successful.
 - Automated tests: 98 passed, 0 failed.
 - Manual scenarios: Passed.
+
+## Bonus - Dungeon Map
+
+| Requirement | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| Bonus - MAP Command | MapCommand.cs and ICommand.cs | MapCommandTests.cs and manual gameplay | VERIFIED |
+
+### Evidence
+- MAP displays all six dungeon rooms.
+- Current player location updates after movement.
+- Invalid MAP arguments are rejected.
+- Automated tests: 100 passed, 0 failed.

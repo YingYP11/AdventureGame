@@ -68,12 +68,13 @@ innerHall.PlaceChest(chest);
             new InventoryCommand(),
             new UseCommand(),
             new OpenCommand(),
-            new InteractCommand()
+            new InteractCommand(),
+            new MapCommand()
             
         };
 
        Console.WriteLine("Adventure Game — Treasure and Victory");
-        Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INTERACT} <object name>, {INVENTORY}, {QUIT}.");
+        Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INTERACT} <object name>, {INVENTORY}, {QUIT}, {MAP}");
         ShowRoom(player);
 
         while (true)
@@ -83,7 +84,7 @@ innerHall.PlaceChest(chest);
 
             if (normalized.Length == 0)
             {
-                Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+                Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INTERACT} <object name>, {INVENTORY}, or {MAP}, {QUIT}.");
                 continue;
             }
 
@@ -107,7 +108,7 @@ innerHall.PlaceChest(chest);
 
             if (selected is null)
             {
-                Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+                Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, {DROP} <item name>, {USE} <item name>, {OPEN} <object name>, {INTERACT} <object name>, {INVENTORY}, or {MAP}, {QUIT}.");
                 continue;
             }
 
