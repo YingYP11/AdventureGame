@@ -159,3 +159,22 @@
 - Build: Successful.
 - Automated tests: 76 passed, 0 failed.
 - Manual scenarios: Passed.
+
+## Lesson 09 - Potions and Weapons
+
+| Requirement | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| AGB-FR-012 | Item.TryUse and UseCommand | Polymorphic use tests | VERIFIED |
+| AGB-FR-013 | Lamp, Potion and Weapon overrides | ItemUseTests | VERIFIED |
+| AGB-FR-020 | Weapon and Goblin removal | Combat and movement tests | VERIFIED |
+| AGB-FR-006–007 | Grue hazard and Lamp reactivation | Darkness regression tests | VERIFIED |
+| AGB-FR-009–011 | Inventory and item consumption | Item transfer tests | VERIFIED |
+| AGB-RULE-001–002 | Item identity and inventory management | Potion consumption and Weapon retention | VERIFIED |
+| AGB-RULE-003–005 | Persistent state and specialized item behavior | ItemUseTests and GrueCommandTests | VERIFIED |
+| AGB-NFR-002–004 | Command feedback and gameplay scenarios | Automated and manual tests | PARTIAL |
+| AGB-NFR-005 | Source and test projects | Build and test | PARTIAL |
+
+### Evidence
+- Build: Successful.
+- Automated tests: 87 passed, 0 failed.
+- Manual scenarios: Passed.
