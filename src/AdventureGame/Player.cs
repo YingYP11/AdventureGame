@@ -118,4 +118,16 @@ public PlayerHealth ReceiveGoblinAttack()
         : PlayerHealth.Defeated;
     return Health;
 }
+public bool Carries(Item item)
+{
+    foreach (Item carried in _inventory)
+    {
+        if (ReferenceEquals(carried, item))
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
     }
