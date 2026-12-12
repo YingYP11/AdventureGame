@@ -139,3 +139,23 @@
 - Build: Successful.
 - Automated tests: 65 passed, 0 failed.
 - Manual scenarios: Passed.
+
+## Lesson 08 - Goblins
+
+| Requirement | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| AGB-FR-018 | Room.Goblins and PlaceGoblin | Goblin placement tests | PARTIAL |
+| AGB-FR-019 | Goblin and FindGuard | Guarded exit tests | PARTIAL |
+| AGB-FR-020 | Player health and Goblin attacks | Wounding and defeat tests | PARTIAL |
+| AGB-FR-003–004 | Goblin-aware TryMove | Movement regression tests | VERIFIED |
+| AGB-FR-024 | Player.IsDefeated and game termination | Fatal encounter tests | VERIFIED |
+| AGB-FR-005–006 | Room visibility and Grue hazard | Darkness regression tests | VERIFIED |
+| AGB-NFR-006 | Darkness and creature visibility | GoblinTests and GrueCommandTests | VERIFIED |
+| AGB-RULE-003 | Persistent player health | Wounded retreat tests | PARTIAL |
+| AGB-NFR-002–003 | Command and encounter feedback | Automated tests | PARTIAL |
+| AGB-NFR-005 | Source and test projects | Build and test | PARTIAL |
+
+### Evidence
+- Build: Successful.
+- Automated tests: 76 passed, 0 failed.
+- Manual scenarios: Passed.
