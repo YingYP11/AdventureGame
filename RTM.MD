@@ -100,3 +100,23 @@
 - Build: Successful.
 - Automated tests: 48 passed, 0 failed.
 - Manual scenarios: Passed.
+
+## Lesson 06 - Doors, Keys and Locks
+
+| Requirement | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| AGB-FR-001–004 | Storage and movement restrictions | DoorTests | VERIFIED |
+| AGB-FR-014 | Door states and TryOpen | DoorTests | PARTIAL |
+| AGB-FR-015 | Key compatibility and OpenCommand | Key identity tests | PARTIAL |
+| AGB-FR-016 | Unlocked and repeated OPEN | DoorTests | PARTIAL |
+| AGB-FR-005–007 | Lamp and Grue mechanics | Regression tests | VERIFIED |
+| AGB-RULE-001–003 | Item identity and shared Door references | DoorTests | VERIFIED |
+| AGB-RULE-004 | OPEN target lookup | Automated tests | PARTIAL |
+| AGB-NFR-002–003 | OPEN feedback and validation | GrueCommandTests | PARTIAL |
+| AGB-NFR-006 | Interrupted OPEN narration | GrueCommandTests | PARTIAL |
+| AGB-NFR-005 | Application and test solution | Build and test | PARTIAL |
+
+### Evidence
+- Build: Successful.
+- Automated tests: 57 passed, 0 failed.
+- Manual scenarios: Passed
