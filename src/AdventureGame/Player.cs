@@ -6,6 +6,8 @@ public class Player
 {
     public Room CurrentRoom { get; private set; }
     public string? ReturnDirection { get; private set; }
+    public PlayerHealth Health { get; private set; } = PlayerHealth.Healthy;
+public bool IsDefeated => Health == PlayerHealth.Defeated;
     private readonly List<Item> _inventory = new List<Item>();
 
 public IReadOnlyList<Item> Inventory => _inventory.AsReadOnly();
@@ -85,5 +87,17 @@ public Item? FindItem(string itemName)
 {
     return _inventory.Find(item =>
         string.Equals(item.Name, itemName, StringComparison.OrdinalIgnoreCase));
+}
+public void Defeat()
+{
+    Health = PlayerHealth.Defeated;
+}
+
+public PlayerHealth ReceiveGoblinAttack()
+{
+    Health = Health == PlayerHealth.Healthy
+        ? PlayerHealth.Wounded
+        : PlayerHealth.Defeated;
+    return Health;
 }
     }
