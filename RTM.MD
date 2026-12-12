@@ -120,3 +120,22 @@
 - Build: Successful.
 - Automated tests: 57 passed, 0 failed.
 - Manual scenarios: Passed
+
+## Lesson 07 - Levers and World State
+
+| Requirement | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| AGB-FR-017 | Lever, PlaceLever and InteractCommand | LeverTests | VERIFIED |
+| AGB-FR-001–004 | Workshop and reciprocal room connections | Movement and identity tests | VERIFIED |
+| AGB-FR-002, AGB-FR-005 | ShowRoom and Lever state display | Display tests | VERIFIED |
+| AGB-FR-006 | Centralized Grue hazard | GrueCommandTests | VERIFIED |
+| AGB-NFR-006 | Interrupted INTERACT narration | GrueCommandTests | PARTIAL |
+| AGB-RULE-001, AGB-RULE-003 | Lever placement and persistent connections | LeverTests | VERIFIED |
+| AGB-RULE-004 | INTERACT target validation | Automated tests | PARTIAL |
+| AGB-NFR-002–003 | Command feedback and syntax | Regression tests | PARTIAL |
+| AGB-NFR-005 | Application and test solution | Build and test | PARTIAL |
+
+### Evidence
+- Build: Successful.
+- Automated tests: 65 passed, 0 failed.
+- Manual scenarios: Passed.
